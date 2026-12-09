@@ -1,4 +1,4 @@
-# delphyR <picture class="cttir-readme-logo"><source class="cttir-logo-dark-source" media="(prefers-color-scheme: dark)" srcset="packages/delphyrApp/man/figures/logo-with-name-dark.png" /><img src="packages/delphyrApp/man/figures/logo-with-name.png" align="right" alt="delphyrApp logo" width="120" height="139" /></picture>
+# delphyR <picture class="cttir-readme-logo"><source class="cttir-logo-dark-source" media="(prefers-color-scheme: dark)" srcset="packages/delphyr/man/figures/logo-with-name-dark.png" /><img src="packages/delphyr/man/figures/logo-with-name.png" align="right" alt="delphyr logo" width="120" height="139" /></picture>
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/CTTIR/delphyR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main&event=push)](https://github.com/CTTIR/delphyR/actions/workflows/R-CMD-check.yaml)
@@ -7,8 +7,9 @@
 
 **A traceable workflow for round-based Delphi studies.**
 
-delphyR combines the independent R package `delphyr`, the multilingual Shiny
-workspace `delphyrApp`, and transactional PostgreSQL services. Study teams can
+delphyR is the R package `delphyr`: independent offline analysis,
+transactional PostgreSQL services and a multilingual Shiny workspace for them
+(`run_app()`). Study teams can
 review instruments, collect explicitly submitted ratings, freeze rounds, prepare
 feedback, and reproduce the resulting analysis outside the application.
 Consensus classification, descriptive change, and human item decisions remain
@@ -18,8 +19,9 @@ package guides are English. Scientific wording retains its authored language.
 **Development software, using synthetic data only.** Local checks are not a
 production release or scientific validation. The current evidence and remaining
 gates are recorded in [implementation status](docs/IMPLEMENTATION_STATUS.md).
-Version 0.1.0 of both packages is prepared for a first CRAN submission;
-`delphyr` has to be accepted before `delphyrApp`, which imports it.
+Version 0.2.0 is prepared for a first CRAN submission. It includes the
+interface that was the separate package `delphyrApp` until 0.1.0; that package
+is retired, see [packages/README.md](packages/README.md).
 
 The 0.0.2 maintenance changes and verification are recorded in the
 [31 October audit](docs/validation/2026-10-31-maintenance.md). New scientific
@@ -29,8 +31,9 @@ consumer that assumes an unprefixed digest.
 
 ## Install and analyse
 
-The repository contains two packages. Install the core package for offline
-analysis; it needs neither a running Shiny application nor a PostgreSQL server.
+The repository contains one package. Offline analysis needs neither a running
+Shiny application nor a PostgreSQL server; the Shiny interface needs the
+suggested packages shiny, bslib, htmltools and zip.
 
 ```r
 # install.packages("remotes")
@@ -71,7 +74,7 @@ build its HTML vignette.
 The application demonstration uses synthetic accounts and loopback addresses.
 It requires Docker and R. Bootstrap installs missing or outdated declared
 dependencies into `.R-library` and uses the exact roxygen2 version recorded by
-both packages. An archived roxygen2 version is built from source and requires
+the package. An archived roxygen2 version is built from source and requires
 a compiler toolchain. Other dependencies may use newer CRAN releases;
 `renv.lock` records the tested set. Run these commands from the repository root:
 
@@ -167,7 +170,7 @@ The manifest records the renderer and checksums every delivered file.
 ## Guides and verification
 
 - [Core package](packages/delphyr/README.md) and [offline vignette](packages/delphyr/vignettes/offline.Rmd).
-- [Application guide](packages/delphyrApp/README.md) and [browser evidence](packages/delphyrApp/inst/qa/README.md).
+- [Study interface](packages/delphyr/README.md#study-interface), [workflow vignette](packages/delphyr/vignettes/synthetic-workflow.Rmd) and [browser evidence](packages/delphyr/inst/app/qa/README.md).
 - [User guide](docs/user-guide.md), [operations](docs/operations.md), and [reporting](docs/reporting.md).
 - [Protocol amendments](docs/protocol-amendments.md), [panel import](docs/panel-import.md),
   [participation](docs/participation.md), and [synthetic communications](docs/communications.md).
@@ -223,6 +226,7 @@ Local software setup: vLLM with Python/PyTorch, plus R and RStudio.
 
 ## Package branding
 
-The distinct `delphyr` and `delphyrApp` identities use the CTTIR Coder Edition v5
-v3.1. Their editable R source and reproduction commands are in
+The `delphyr` package identity, which its application interface also uses,
+follows the CTTIR Coder Edition v5 v3.1. Its editable R source and
+reproduction commands are in
 [tools/branding](https://github.com/CTTIR/delphyR/tree/main/tools/branding).

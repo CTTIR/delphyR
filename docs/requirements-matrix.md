@@ -4,7 +4,7 @@ As of 3 October 2026. `implemented_tested` denotes the technical component
 with its evidence on synthetic data, not an institutional approval and not
 the acceptance decision. Test files without a path are in
 `packages/delphyr/tests/testthat/`; `browser-*.R` are the checks under
-`packages/delphyrApp/inst/qa/`, run in Chromium against PostgreSQL under the
+`packages/delphyr/inst/app/qa/`, run in Chromium against PostgreSQL under the
 restricted application role. The boundary of each row is part of its status.
 
 | ID | Status | Evidence / boundary |
@@ -48,6 +48,6 @@ restricted application role. The boundary of each row is part of its status.
 | OPS-01 | implemented_tested | A dump is restored into an isolated instance; every table, the schema, migrations and snapshots are compared; the services then use the restored database (status, role, a member's and a staff read, snapshots verified and analysed again, waiting messages held); one study's exports are recomputed (`scripts/restore-check.sh`). Boundary: synthetic data; no point-in-time recovery, no production recovery objectives, no sign-in through the gateway on the restored instance. |
 | OPS-02 | implemented_tested | All migrations on an empty database with an idempotent repeat; the latest migration on a database of the previous release that holds a conducted round, with data, hashes and results unchanged; a changed checksum of an applied migration is refused (`scripts/migration-empty.R`). |
 | UX-01 | implemented_tested | Rating in blocks and submission with real key events only; visible focus; names for all controls; headings in order; reflow at 320 pixels and 200 percent (`browser-accessibility-postgres.R`); the core path in Firefox. Boundary: checks a script can make; no screen reader, no Safari, no mobile device, no statement of conformance. |
-| UX-02 | implemented_tested | Interface in English, French and German with every registered text translated and technical identifiers untouched (`test-i18n.R`, `browser-languages.R`); deadlines with offset and timezone, unambiguous in the hour that occurs twice (`test-deadline.R`). Study content is shown as authored. |
+| UX-02 | implemented_tested | Interface in English, French and German with every registered text translated and technical identifiers untouched (`test-app-i18n.R`, `browser-languages.R`); deadlines with offset and timezone, unambiguous in the hour that occurs twice (`test-app-deadline.R`). Study content is shown as authored. |
 | RTD-01 | out_of_scope | P2 under the specification. |
 | RNK-01 | out_of_scope | P2 under the specification. |

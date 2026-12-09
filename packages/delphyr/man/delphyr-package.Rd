@@ -8,7 +8,7 @@
 \description{
 Validated study protocols, deterministic consensus classification and
 longitudinal analysis of round-based Delphi studies, with transactional
-study services backed by 'PostgreSQL'.
+study services backed by 'PostgreSQL' and an optional 'shiny' interface.
 }
 \section{Offline analysis}{
 
@@ -31,6 +31,21 @@ signals a structured condition, see \code{\link[=del_abort]{del_abort()}}. \code
 a synthetic study for development and tests.
 }
 
+\section{Study interface}{
+
+\code{\link[=run_app]{run_app()}} builds an English, French and German 'shiny' application for
+a trusted server identity. It uses the study services and adds no
+authority of its own: every action is checked again by the service that
+performs it. Panel members read the study information, record consent,
+save responses with explicit receipts and submit a round. Study managers
+prepare and advance rounds, release reviewed feedback and request exports;
+editors review qualitative sources; coordinators approve campaigns. The
+interface needs the suggested packages 'shiny', 'bslib', 'htmltools' and
+'zip'. \code{vignette("synthetic-workflow", package = "delphyr")} describes the
+workflows. Until version 0.1.0 the interface was the separate package
+'delphyrApp'.
+}
+
 \section{Scope}{
 
 The bundled examples use synthetic data only. Consensus thresholds in
@@ -42,16 +57,17 @@ requires the documented security and operational acceptance gates.
 Useful links:
 \itemize{
   \item \url{https://github.com/CTTIR/delphyR}
+  \item \url{https://cttir.github.io/delphyR/}
   \item Report bugs at \url{https://github.com/CTTIR/delphyR/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: R. Heller \email{raban.heller@uni-ulm.de} [copyright holder]
+\strong{Maintainer}: R. Heller \email{raban.heller@uni-ulm.de} (affiliation: Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin) [copyright holder]
 
 Authors:
 \itemize{
-  \item R. Heller \email{raban.heller@uni-ulm.de} [copyright holder]
+  \item R. Heller \email{raban.heller@uni-ulm.de} (affiliation: Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin) [copyright holder]
 }
 
 }

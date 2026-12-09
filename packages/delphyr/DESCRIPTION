@@ -1,8 +1,9 @@
 Package: delphyr
 Title: Reproducible Round-Based Delphi Studies
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(
-    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph")),
+    person("R.", "Heller", role = c("aut", "cre", "cph"), email = "raban.heller@uni-ulm.de",
+        comment = c(affiliation = "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin")),
     person("Philipp", "Hube", role = "aut"),
     person("Dirk", "Fischer", role = "aut"),
     person("Axel", "Franke", role = "aut"),
@@ -12,9 +13,11 @@ Description: Supports round-based Delphi studies with validated study
     protocols, deterministic consensus classification, longitudinal analysis
     across rounds and transactional services backed by 'PostgreSQL'. Frozen
     round snapshots can be analysed offline, without a database, and research
-    exports can be reproduced from their files. Synthetic example studies are
-    included. Production use requires the documented security and operational
-    acceptance gates.
+    exports can be reproduced from their files. An optional English, French
+    and German 'shiny' interface offers panel, study-management and editorial
+    workflows with explicit save and submission receipts. Synthetic example
+    studies are included. Production use requires the documented security and
+    operational acceptance gates.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Language: en-GB
@@ -22,10 +25,11 @@ Roxygen: list(markdown = TRUE)
 SystemRequirements: Optional: PostgreSQL (tested with version 17) for the
     study services; Quarto for rendered HTML study reports.
 Imports: DBI, digest, jsonlite (>= 1.8.8), openssl, uuid
-Suggests: RPostgres, callr, withr, pkgload, testthat (>= 3.1.7), knitr, rmarkdown
+Suggests: RPostgres, callr, withr, pkgload, testthat (>= 3.1.7), knitr,
+    rmarkdown, shiny, bslib, htmltools, zip
 Config/testthat/edition: 3
 VignetteBuilder: knitr
-URL: https://github.com/CTTIR/delphyR
+URL: https://github.com/CTTIR/delphyR, https://cttir.github.io/delphyR/
 BugReports: https://github.com/CTTIR/delphyR/issues
 Config/Needs/website: CTTIR/themakR, pkgdown
 Config/roxygen2/version: 8.1.1

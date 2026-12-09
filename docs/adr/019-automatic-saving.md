@@ -47,6 +47,6 @@ that verify pending and explicitly saved states run their host with
 
 Module tests cover the debounce, incomplete entries, special responses, key
 reuse, conflict, closed round, locked enrollment and submission with a pending
-entry. `inst/qa/browser-autosave-postgres.R` passed in Chromium against PostgreSQL
+entry. `inst/app/qa/browser-autosave-postgres.R` passed in Chromium against PostgreSQL
 under the restricted runtime role on 2026-10-02, including a two-tab conflict,
 connection loss with reload, and submission of a pending entry.

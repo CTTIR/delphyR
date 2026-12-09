@@ -48,10 +48,10 @@ number or a code is to be shown.
 - **Only applicable controls.** A control that does nothing in the current
   state is not shown, or is shown disabled with the reason.
 
-The helpers are in `packages/delphyrApp/R/present.R` (`format_moment()`,
+The helpers are in `packages/delphyr/R/app-present.R` (`format_moment()`,
 `format_number()`, `format_percent()`, `short_ref()`, `ref_tag()`,
 `humanize_code()`) and the styles in `app_css()` in
-`packages/delphyrApp/R/theme.R`.
+`packages/delphyr/R/app-theme.R`.
 
 ## Consequences
 

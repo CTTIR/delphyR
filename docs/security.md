@@ -14,7 +14,7 @@ browser against the application under the restricted database role.
 
 | Check | Evidence | Result |
 |---|---|---|
-| Unauthenticated access | `test-authentication.R` (missing or wrong gateway transport, secret and subject fail closed); `test-session-identity.R` (a session without identity is closed before any service is called); real gateway run, see [authentication](authentication.md) | passed |
+| Unauthenticated access | `test-authentication.R` (missing or wrong gateway transport, secret and subject fail closed); `test-app-session-identity.R` (a session without identity is closed before any service is called); real gateway run, see [authentication](authentication.md) | passed |
 | Identifier of another study | `test-security.R`: a manager and a member of another study call every exported service with the valid identifiers of a study; every call is refused | passed |
 | Response or enrollment of another person | `test-security.R`: another member of the same study reaches only services about their own participation; `test-services.R` (person boundaries) | passed |
 | Known artifact of another person | `test-study-export.R` (an export is delivered only to its requester with the current right of its profile); `test-jobs.R` (right checked again at download, tampered file refused) | passed |
@@ -27,7 +27,7 @@ browser against the application under the restricted database role.
 | Script in free text | `browser-security-postgres.R`: markup in every free-text field is shown literally in all views of study management and of a panel member; no element is created and no script runs. `test-reporting.R`: in rendered reports study text cannot become markup, a link, an image, formatting, a shortcode or code | passed |
 | Statement payload | `test-security.R`: payloads in text are stored literally and change nothing else; malformed identifiers are refused before any statement is bound, for every identifier argument of every service | passed |
 | Spreadsheet formula | `test-security.R`: no cell of any CSV file of any export profile, round export, round report or participant download starts like a formula | passed |
-| Oversized input | `test-security.R`: text of 2 MiB is refused by every service and never bound to a statement; `test-security.R` of the application and `browser-security-postgres.R` (files beyond 1 MiB and beyond the request limit) | passed |
+| Oversized input | `test-security.R`: text of 2 MiB is refused by every service and never bound to a statement; `test-app-security.R` of the application and `browser-security-postgres.R` (files beyond 1 MiB and beyond the request limit) | passed |
 | Marked values in logs | `test-logging.R`, `test-security.R` and `browser-security-postgres.R`, see below | passed |
 
 The real gateway run is the local Keycloak, OAuth2 Proxy and nginx chain with

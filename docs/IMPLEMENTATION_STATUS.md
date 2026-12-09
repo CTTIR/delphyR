@@ -1,5 +1,16 @@
 # Implementation status
 
+## One package — 9 December 2026
+
+The study interface of `delphyrApp` is part of `delphyr` 0.2.0; `delphyrApp`
+is retired and is not submitted to CRAN ([ADR-030](adr/030-one-package.md)).
+Only `delphyr` is submitted, so the incoming dependency warning below no longer
+applies. The interface packages 'shiny', 'bslib', 'htmltools' and 'zip' are
+suggested, not imported. The records below keep the package names and paths of
+their date; the interface tests are now `test-app-*.R` in
+`packages/delphyr/tests/testthat/` and the browser checks are in
+`packages/delphyr/inst/app/qa/`.
+
 ## Package audit — 4 November 2026
 
 Both packages use the reachable maintainer address used by the published
@@ -96,7 +107,7 @@ PostgreSQL under the restricted application role.
 | Two-round service scenario (`scripts/demo-e2e.R`) | 720 committed responses, offline reproduction |
 | Package checks | `Status: OK` for both packages |
 | Hosted CI | passed for every commit of this step, the last `27a2aeb` ([run](https://github.com/CTTIR/delphyR/actions/runs/37075501075)) |
-| Browser checks | all passed on 3 October 2026 against commit `27a2aeb` ([browser evidence](../packages/delphyrApp/inst/qa/README.md)) |
+| Browser checks | all passed on 3 October 2026 against commit `27a2aeb` ([browser evidence](../packages/delphyr/inst/app/qa/README.md)) |
 | Gateway | as above; stock Shiny Server OSS negative result reproduced |
 | Load | target met with six application processes in two runs (95th percentile 1.28 s after the pause), missed with four (2.38 and 2.11 s); no confirmed write lost in 60 000 |
 | Restore | passed with the exports of one study: 59 tables, 836 snapshots and 17 migrations identical; the services used the restored database (227 waiting messages held, a member's and a staff read, two snapshots verified and analysed again); the export reproduced offline |

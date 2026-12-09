@@ -1,7 +1,6 @@
 # Run from the repository root. All identities and data are synthetic.
 .libPaths(c(normalizePath(".R-library"), .libPaths()))
 pkgload::load_all("packages/delphyr", quiet = TRUE)
-pkgload::load_all("packages/delphyrApp", quiet = TRUE)
 r <- delphyr::connect_repository(host = "127.0.0.1", port = 55439, dbname = "delphyr", user = "postgres", environment = "development", artifact_root = file.path(getwd(), ".artifacts"))
 delphyr::migrate_repository(r)
 dir.create(".local", showWarnings = FALSE, mode = "0700")
@@ -25,4 +24,4 @@ if (role == "manager") {
 }
 actor <- delphyr::demo_actor(r, id)
 port <- if (length(args) > 1) as.integer(args[2]) else 3849L
-tryCatch(shiny::runApp(delphyrApp::run_app(r, actor), host = "127.0.0.1", port = port), finally = DBI::dbDisconnect(r$con))
+tryCatch(shiny::runApp(delphyr::run_app(r, actor), host = "127.0.0.1", port = port), finally = DBI::dbDisconnect(r$con))

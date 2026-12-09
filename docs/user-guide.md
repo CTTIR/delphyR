@@ -1,7 +1,7 @@
 # Using delphyR
 
-`delphyr` provides independent analysis and transactional study services;
-`delphyrApp` provides the study interface. Start with the
+`delphyr` provides independent analysis, transactional study services and the
+study interface, `run_app()`. Start with the
 [repository installation and demo instructions](../README.md). The
 [implementation status](IMPLEMENTATION_STATUS.md) distinguishes implemented
 features, executed checks, and remaining acceptance gates.

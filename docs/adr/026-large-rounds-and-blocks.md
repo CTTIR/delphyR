@@ -102,6 +102,6 @@ Concurrent sessions are measured in the [load qualification](../load.md).
 `test-large-rounds.R` holds the direct table form to the generic one over
 adversarial text and numbers, the column-wise validation to the row-wise
 rules, and a participant's previous answers to their snapshot rows.
-`test-blocks.R` covers block building, navigation with pending and incomplete
+`test-app-blocks.R` covers block building, navigation with pending and incomplete
 entries, late entries for a previous block, submission across blocks and
 resumption. `test-reporting.R` renders hostile study text.

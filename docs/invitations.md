@@ -70,7 +70,7 @@ revoked, consumed or issued for another account. An identity without a
 registered account receives no session and a short notice to contact the
 coordinators. Demo actors without a verified issuer are not offered acceptance.
 
-`inst/qa/browser-invitation-postgres.R` exercised this journey in Chromium with
+`inst/app/qa/browser-invitation-postgres.R` exercised this journey in Chromium with
 the restricted runtime role on 2 October 2026: the unregistered notice, required
 rationale and confirmation, issuance through the interface, fragment prefill and
 removal, refusal of a changed code, explicit confirmation, acceptance, the

@@ -51,5 +51,5 @@ worker and must configure the application role as described in
 ## Validation
 
 `test-logging.R` (43 assertions), `test-security.R` of the core (88,
-PostgreSQL) and of the application (33), and
-`inst/qa/browser-security-postgres.R` in Chromium on 2026-10-02.
+PostgreSQL), `test-app-security.R` of the application (33), and
+`inst/app/qa/browser-security-postgres.R` in Chromium on 2026-10-02.

@@ -64,5 +64,5 @@ candidate with the same number.
 findings, blocked transitions, withdrawal and its database guards, completion
 after withdrawal, enrollment before and during an open round, the entry policy,
 shared feedback assignment, the instrument review and an enrollment queued
-behind a committed close. `inst/qa/browser-management-postgres.R` passed in
+behind a committed close. `inst/app/qa/browser-management-postgres.R` passed in
 Chromium under the restricted runtime role on 2026-10-02.
