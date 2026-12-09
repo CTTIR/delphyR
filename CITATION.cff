@@ -4,9 +4,6 @@ type: software
 title: 'delphyR: Reproducible Round-Based Delphi Studies and Multilingual Workflows'
 version: 0.2.0
 authors:
-  - family-names: Heller
-    given-names: R.
-    affiliation: "Ulm University"
   - family-names: Hube
     given-names: Philipp
   - family-names: Fischer
@@ -15,6 +12,9 @@ authors:
     given-names: Axel
   - family-names: Achatz
     given-names: Gerhard
+  - family-names: Heller
+    given-names: R.
+    affiliation: "Ulm University"
 repository-code: https://github.com/CTTIR/delphyR
 license: MIT
 abstract: >-
