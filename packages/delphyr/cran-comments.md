@@ -1,7 +1,8 @@
 ## Submission
 
-This is a new submission. The companion package 'delphyrApp', which imports
-'delphyr', will be submitted after 'delphyr' has been accepted.
+This is a new submission. Version 0.2.0 includes the optional 'shiny' study
+interface, `run_app()`, that was prepared as the separate package
+'delphyrApp'; that package has been retired and will not be submitted.
 
 ## R CMD check results
 
@@ -25,9 +26,10 @@ This is a new submission. The companion package 'delphyrApp', which imports
 
 ## Notes
 
-* Offline analysis, the runnable examples and the vignette use synthetic data
-  and need neither a database nor network access; they write only to
-  `tempdir()`.
+* Offline analysis, the runnable examples and the vignettes use synthetic
+  data and need neither a database nor network access; they write only to
+  `tempdir()`. The workflow vignette of the study interface shows code
+  without running it.
 * The study services work on a PostgreSQL database. Their examples are
   wrapped in `\dontrun{}` because they need a running PostgreSQL server
   prepared with `migrate_repository()`; each example says so in a comment.
@@ -35,3 +37,10 @@ This is a new submission. The companion package 'delphyrApp', which imports
   environment variable; tests that render reports with the external 'Quarto'
   program are skipped on CRAN and when 'Quarto' is not installed.
 * 'RPostgres' (Suggests) is needed only to connect to a study database.
+* 'shiny', 'bslib', 'htmltools' and 'zip' (Suggests) are needed only for the
+  study interface. `run_app()`, its only entry point, checks them with
+  `requireNamespace()` and stops with an error naming the missing packages.
+  Its example runs only in interactive sessions with 'shiny' installed. The
+  interface tests exercise the 'shiny' modules with `shiny::testServer()` and
+  in-memory service doubles, need no database or network access, and are
+  skipped when one of these packages is not installed.

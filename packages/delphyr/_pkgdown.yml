@@ -165,6 +165,10 @@ reference:
       - get_retention_report
       - remove_expired_artifacts
       - remove_unfinished_exports
+  - title: Study interface
+    desc: Build the optional 'shiny' application for panel, management and editorial workflows.
+    contents:
+      - run_app
   - title: Conditions and technical log
     desc: Structured errors and a log of fixed tokens without study content.
     contents:
@@ -178,7 +182,8 @@ reference:
       - delphyr-package
 articles:
   - title: Guides
-    desc: Worked examples that run offline with synthetic data.
+    desc: Worked examples with synthetic data, offline and in the study interface.
     navbar: ~
     contents:
       - offline
+      - synthetic-workflow

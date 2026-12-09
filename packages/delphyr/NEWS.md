@@ -1,3 +1,24 @@
+# delphyr 0.2.0
+
+* The study interface, until now the separate package `delphyrApp`, is part
+  of `delphyr`. `delphyrApp` is retired and will not be submitted to CRAN;
+  its last state, 0.1.0, is kept in the Git tag `delphyrApp-v0.1.0-final`.
+* `run_app()` keeps its name, arguments and behaviour. Replace
+  `delphyrApp::run_app()` with `delphyr::run_app()` or `run_app()` after
+  `library(delphyr)`; no other function was exported by `delphyrApp`, and no
+  function name clashed, so nothing was renamed.
+* 'shiny', 'bslib', 'htmltools' and 'zip' are suggested, not imported, so
+  offline analysis and the study services install without them.
+  `run_app()` checks them first and names any that are missing. The
+  interface tests are skipped where they are not installed.
+* The interface sources are `R/app.R` and `R/app-*.R`, its tests
+  `tests/testthat/test-app-*.R`. Its branding, translations, screenshots and
+  browser checks moved from `inst/` of `delphyrApp` to `inst/app/` (`branding`,
+  `i18n`, `www`, `figures`, `qa`). The workflow vignette is now
+  `vignette("synthetic-workflow", package = "delphyr")`.
+* The changes of `delphyrApp` up to 0.1.0 are in `packages/delphyrApp/NEWS.md`
+  at that tag.
+
 # delphyr 0.1.0
 
 * First version prepared for CRAN. The Description is written in full
