@@ -3,7 +3,7 @@ Title: Reproducible Round-Based Delphi Studies
 Version: 0.2.0
 Authors@R: c(
     person("R.", "Heller", role = c("aut", "cre", "cph"), email = "raban.heller@uni-ulm.de",
-        comment = c(affiliation = "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin")),
+        comment = c(affiliation = "Ulm University")),
     person("Philipp", "Hube", role = "aut"),
     person("Dirk", "Fischer", role = "aut"),
     person("Axel", "Franke", role = "aut"),
