@@ -23,6 +23,9 @@ The owner decided to integrate `delphyrApp` into `delphyr` and to retire
 - The interface sources are `R/app.R` and `R/app-*.R`, its tests
   `tests/testthat/test-app-*.R`, its assets `inst/app/` (`branding`, `i18n`,
   `www`, `figures`, `qa`) and its guide the vignette `synthetic-workflow`.
+  The browser checks in `inst/app/qa` run only from a repository checkout;
+  they and the screenshots in `inst/app/figures` are excluded from the built
+  package, which keeps its installed size below 5 MB.
 - 'shiny', 'bslib', 'htmltools' and 'zip' are suggested, not imported. Offline
   analysis and the services install without them. `run_app()` is the only
   entry to the interface and checks them first with `requireNamespace()`; the

@@ -14,7 +14,9 @@
 * The interface sources are `R/app.R` and `R/app-*.R`, its tests
   `tests/testthat/test-app-*.R`. Its branding, translations, screenshots and
   browser checks moved from `inst/` of `delphyrApp` to `inst/app/` (`branding`,
-  `i18n`, `www`, `figures`, `qa`). The workflow vignette is now
+  `i18n`, `www`, `figures`, `qa`). The browser checks need a repository
+  checkout; they and the screenshots are left out of the built package. The
+  workflow vignette is now
   `vignette("synthetic-workflow", package = "delphyr")`.
 * The changes of `delphyrApp` up to 0.1.0 are in `packages/delphyrApp/NEWS.md`
   at that tag.

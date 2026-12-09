@@ -17,10 +17,13 @@ interface, `run_app()`, that was prepared as the separate package
 ## Test environments
 
 * local: macOS 27.0.1 (aarch64-apple-darwin), R 4.6.1,
-  `R CMD check --as-cran` on the built tarball, including the PDF manual
-  (TinyTeX, TeX Live 2026) and the HTML manual validation (HTML Tidy 5.8.0).
-* GitHub Actions (r-lib/actions v2, `--as-cran`): ubuntu-latest (R devel,
-  release, oldrel-1), macos-latest (R release), windows-latest (R release).
+  `R CMD check --as-cran --no-manual` on the built tarball of 0.2.0; the
+  tests also ran without the suggested interface packages. The PDF manual
+  (TinyTeX, TeX Live 2026) and the HTML manual validation (HTML Tidy 5.8.0)
+  were last run for 0.1.0.
+* GitHub Actions (r-lib/actions v2, `--as-cran`) on every push and pull
+  request: ubuntu-latest (R devel, release, oldrel-1), macos-latest
+  (R release), windows-latest (R release).
 * GitHub Actions, ubuntu-latest (R release) with a PostgreSQL 17 service:
   the database, recovery and report-rendering tests that are opt-in.
 

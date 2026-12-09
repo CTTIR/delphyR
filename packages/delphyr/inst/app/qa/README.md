@@ -6,6 +6,9 @@ production component has been qualified. Current interface languages are English
 and French, with English as the default; historical EN/DE checks below retain
 their actual scope. Scientific study text is not automatically translated.
 
+The checks run from a checkout of the repository. They and the screenshots in
+`inst/app/figures` are not part of the built package (`.Rbuildignore`).
+
 ## Deterministic panel fixture
 
 Run a fresh `preview.R` host in one terminal after installing delphyr, then

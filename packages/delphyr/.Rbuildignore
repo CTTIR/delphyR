@@ -4,3 +4,5 @@
 ^pkgdown$
 ^cran-comments\.md$
 ^data-raw$
+^inst/app/qa$
+^inst/app/figures$
