@@ -35,9 +35,9 @@ delphyr,icon-192.png,packages/delphyr/pkgdown/favicon/web-app-manifest-192x192.p
 delphyr,icon-512.png,packages/delphyr/pkgdown/favicon/web-app-manifest-512x512.png
 delphyr,lockup-dark.svg,packages/delphyr/vignettes/figures/logo-dark.svg
 delphyr,lockup.svg,packages/delphyr/vignettes/figures/logo.svg
-delphyrApp,hex.svg,packages/delphyr/inst/app/branding/favicon.svg
-delphyrApp,lockup-dark.svg,packages/delphyr/inst/app/branding/logo-dark.svg
-delphyrApp,lockup.svg,packages/delphyr/inst/app/branding/logo.svg
-delphyrApp,hex.png,packages/delphyr/inst/app/www/delphyR-hex.png
-delphyrApp,icon-128.png,packages/delphyr/inst/app/www/delphyR-mark.png
-delphyrApp,hex.svg,packages/delphyr/inst/app/www/delphyR-mark.svg
+delphyr,hex.svg,packages/delphyr/inst/app/branding/favicon.svg
+delphyr,lockup-dark.svg,packages/delphyr/inst/app/branding/logo-dark.svg
+delphyr,lockup.svg,packages/delphyr/inst/app/branding/logo.svg
+delphyr,hex.png,packages/delphyr/inst/app/www/delphyR-hex.png
+delphyr,icon-128.png,packages/delphyr/inst/app/www/delphyR-mark.png
+delphyr,hex.svg,packages/delphyr/inst/app/www/delphyR-mark.svg

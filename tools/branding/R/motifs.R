@@ -1,4 +1,4 @@
-# Forty-five bespoke vector illustrations, including two user-named suites.
+# Forty-four bespoke vector illustrations, including two user-named suites.
 # Larger shapes define the silhouette. Secondary marks disappear in small icons.
 # The drawings are conceptual package identities, not scientific measurements.
 cttir_motif <- function(name,s,small=FALSE) {
@@ -311,13 +311,7 @@ cttir_motif <- function(name,s,small=FALSE) {
     # A central pencil makes creation, rather than collection, the visual verb.
     P(c(.44,.50,.62,.56),c(.37,.34,.62,.65),p,shadow=TRUE)
     P(c(.44,.50,.41),c(.37,.34,.29),a)
-  } else if(name %in% c("delphyr","delphyrApp")) {
-    if(name=="delphyrApp") {
-      B(.5,.51,.79,.67,d,.05,col=e,shadow=TRUE)
-      B(.5,.81,.79,.10,l,.035)
-      for(x in c(.19,.25,.31)) C(x,.81,.013,d)
-      grid::pushViewport(grid::viewport(.5,.49,.81,.81))
-    }
+  } else if(name=="delphyr") {
     for(i in 0:4) {
       t<-(90+i*72)*pi/180; x<-.5+.30*base::cos(t);y<-.5+.30*base::sin(t)
       L(c(.5,x),c(.5,y),l,4)
@@ -325,7 +319,6 @@ cttir_motif <- function(name,s,small=FALSE) {
       if(!small) L(x+c(-.035,.035),base::rep(y,2),d,2)
     }
     H(.5,.5,.15,p,TRUE);check(.5,.51,.16,d,6)
-    if(name=="delphyrApp") grid::popViewport()
   } else if(name=="researchR") {
     C(.48,.5,.29,d);A(.48,.5,.29,0,360,l,2);A(.48,.5,.19,0,360,l,1.7)
     P(c(.48,.48,.75),c(.50,.79,.61),cttir_alpha(a,.45))

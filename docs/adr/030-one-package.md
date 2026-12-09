@@ -47,5 +47,6 @@ The owner decided to integrate `delphyrApp` into `delphyr` and to retire
   another study binds no statement.
 - Earlier ADRs, validation records and the browser evidence keep the package
   names and paths of their date.
-- The branding identity `delphyrApp` remains the name of the application
-  artwork in `tools/branding`; it no longer names a package.
+- The interface uses the `delphyr` artwork. The owner retired the separate
+  application artwork `delphyrApp` on the same day, in `tools/branding` and in
+  the hexmakR library, so that one artwork stands for the one package.

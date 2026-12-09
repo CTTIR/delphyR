@@ -1,4 +1,5 @@
-# Named application artwork and compact browser icon from the CTTIR v5 library.
+# The named delphyr artwork and its compact browser icon from the CTTIR v5
+# library; the interface uses the package identity.
 # Assets are local package files, independent of application data.
 .cttir_brand_text <- function(file) {
   path <- system.file("app", "branding", file, package = "delphyr")

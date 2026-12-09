@@ -10,6 +10,8 @@
 - The R CMD check workflow, the package scripts, the gateway image in
   `deploy/auth`, the branding registry and the guides refer to the one
   package.
+- The interface shows the `delphyr` artwork. The separate application artwork
+  `delphyrApp` is retired in `tools/branding` and in the hexmakR library.
 
 # delphyr / delphyrApp 0.1.0
 

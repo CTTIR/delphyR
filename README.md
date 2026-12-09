@@ -226,7 +226,7 @@ Local software setup: vLLM with Python/PyTorch, plus R and RStudio.
 
 ## Package branding
 
-The `delphyr` package identity and the artwork of its application (branding
-identity `delphyrApp`) use the CTTIR Coder Edition v5 v3.1. Their editable R
-source and reproduction commands are in
+The `delphyr` package identity, which its application interface also uses,
+follows the CTTIR Coder Edition v5 v3.1. Its editable R source and
+reproduction commands are in
 [tools/branding](https://github.com/CTTIR/delphyR/tree/main/tools/branding).
