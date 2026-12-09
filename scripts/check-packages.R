@@ -35,9 +35,8 @@ committed_documentation <- function(pkg) {
   }
   changed
 }
-# Each package is installed before the next one, which may import it, is
-# documented.
-for (pkg in c("delphyr", "delphyrApp")) {
+# The package is documented and installed before it is built and checked.
+for (pkg in "delphyr") {
   source <- file.path(root, "packages", pkg)
   if (!dir.exists(source)) next
   roxygen2::roxygenise(source)
@@ -51,7 +50,7 @@ writeLines(c(capture.output(sessionInfo()), capture.output(installed.packages(li
 Sys.setenv(R_LIBS = paste(.libPaths(), collapse = .Platform$path.sep))
 Sys.setenv(`_R_CHECK_CRAN_INCOMING_` = "false")
 setwd(file.path(root, ".checks"))
-for (pkg in c("delphyr", "delphyrApp")) {
+for (pkg in "delphyr") {
   source <- file.path(root, "packages", pkg)
   if (!dir.exists(source)) next
   status <- system2(file.path(R.home("bin"), "R"), c("CMD", "build", shQuote(source)), stdout = paste0(pkg, "-build.log"), stderr = paste0(pkg, "-build.log"))

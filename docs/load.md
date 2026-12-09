@@ -8,13 +8,13 @@ that was measured and what was found.
 
 ## Method
 
-`inst/qa/load-fixture-postgres.R` builds the study through the services: 300
+`inst/app/qa/load-fixture-postgres.R` builds the study through the services: 300
 members in two groups, 150 items with the dimensions relevance and clarity,
 300 response fields per questionnaire. The first round is answered and
 submitted by all 300 members (90 000 responses), analysed, its feedback
 released and assigned; the second round is open.
 
-`inst/qa/load-browser-postgres.R` opens one Chromium page per participant.
+`inst/app/qa/load-browser-postgres.R` opens one Chromium page per participant.
 Each page has its own identity and its own database connection under the
 restricted application role, as a person behind the gateway would. A script
 in the page behaves like that person: it opens the second round, which shows
@@ -125,9 +125,9 @@ the run; a database on another host.
 ## Repeat
 
 ```sh
-DELPHYR_TEST_DB=true Rscript packages/delphyrApp/inst/qa/load-fixture-postgres.R
+DELPHYR_TEST_DB=true Rscript packages/delphyr/inst/app/qa/load-fixture-postgres.R
 DELPHYR_TEST_DB=true DELPHYR_LOAD_SESSIONS=50 DELPHYR_LOAD_PROCESSES=6 \
-  Rscript packages/delphyrApp/inst/qa/load-browser-postgres.R
+  Rscript packages/delphyr/inst/app/qa/load-browser-postgres.R
 ```
 
 Every run uses 50 members who have not yet answered the second round;

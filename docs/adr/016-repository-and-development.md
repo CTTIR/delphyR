@@ -5,6 +5,7 @@ Status: accepted. Date: 2026-09-24; naming update: 2026-09-25.
 The user explicitly selected the public repository `CTTIR/delpyR` and MIT license.
 On 2026-09-25, the repository was renamed `CTTIR/delphyR` at the user's request.
 Technical package names follow the specification: `delphyr` and `delphyrApp`.
+On 2026-12-09 `delphyrApp` was merged into `delphyr` and retired; see ADR-030.
 The copyright holder is Raban Heller, consistent with existing CTTIR packages.
 The private original directory `admin/` remains ignored; the unchanged historical
 specification copy under `docs/spec/` preserves the source requirements.

@@ -1,3 +1,16 @@
+# delphyr 0.2.0
+
+- Merge the study interface `delphyrApp` into `delphyr` and retire
+  `delphyrApp`, so that one package goes to CRAN. `delphyr::run_app()`
+  replaces `delphyrApp::run_app()` with the same arguments; the interface
+  packages 'shiny', 'bslib', 'htmltools' and 'zip' are suggested, not
+  imported. The last state of `delphyrApp` is the tag
+  `delphyrApp-v0.1.0-final`; [packages/README.md](packages/README.md) and the
+  `NEWS.md` of `delphyr` say what moved where.
+- The R CMD check workflow, the package scripts, the gateway image in
+  `deploy/auth`, the branding registry and the guides refer to the one
+  package.
+
 # delphyr / delphyrApp 0.1.0
 
 - Prepare both packages for a first CRAN submission (`delphyr` first, then

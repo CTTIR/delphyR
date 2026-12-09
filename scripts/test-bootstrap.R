@@ -4,7 +4,7 @@ source("scripts/bootstrap.R")
 requirements <- bootstrap_requirements()
 packages <- unique(requirements$package)
 roxygen <- requirements$version[requirements$package == "roxygen2" & requirements$operator == "=="]
-stopifnot(length(roxygen) == 1L, !any(c("delphyr", "delphyrApp") %in% packages))
+stopifnot(length(roxygen) == 1L, !"delphyr" %in% packages)
 stopifnot(all(c("jsonlite", "testthat", "RPostgres", "shiny", "roxygen2") %in% packages))
 
 versions <- setNames(rep("9999.0", length(packages)), packages)

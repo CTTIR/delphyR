@@ -1,5 +1,5 @@
-# R CMD check --as-cran of both packages on the platforms CRAN checks.
-# delphyrApp imports delphyr, which is installed from this checkout.
+# R CMD check --as-cran of the delphyr package on the platforms CRAN checks.
+# The package axis keeps the established job names.
 # PostgreSQL contracts, browser journeys and Quarto reports are covered by
 # check.yaml; here the opt-in database tests are skipped as on CRAN.
 on:
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [delphyr, delphyrApp]
+        package: [delphyr]
         config:
           - {os: macos-latest,   r: 'release'}
           - {os: windows-latest, r: 'release'}
@@ -50,7 +50,6 @@ jobs:
           working-directory: packages/${{ matrix.package }}
           extra-packages: |
             any::rcmdcheck
-            ${{ matrix.package == 'delphyrApp' && 'local::../delphyr' || '' }}
           needs: check
 
       - uses: r-lib/actions/check-r-package@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2

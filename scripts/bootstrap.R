@@ -11,12 +11,12 @@ bootstrap_dependencies <- function(description, include_suggests = TRUE) {
     version = vapply(parsed, `[`, character(1), 4L), stringsAsFactors = FALSE)
 }
 
-bootstrap_requirements <- function(paths = file.path("packages", c("delphyr", "delphyrApp"), "DESCRIPTION")) {
+bootstrap_requirements <- function(paths = file.path("packages", "delphyr", "DESCRIPTION")) {
   descriptions <- lapply(paths, read.dcf)
   packages <- vapply(descriptions, function(x) x[1, "Package"], character(1))
   roxygen <- vapply(descriptions, function(x) x[1, "Config/roxygen2/version"], character(1))
   if (anyNA(roxygen) || any(!nzchar(roxygen)) || length(unique(roxygen)) != 1L) {
-    stop("Both packages must record the same Config/roxygen2/version.")
+    stop("Every package must record the same Config/roxygen2/version.")
   }
   requirements <- do.call(rbind, lapply(descriptions, bootstrap_dependencies))
   requirements <- requirements[!requirements$package %in% packages, , drop = FALSE]
@@ -100,7 +100,7 @@ bootstrap <- function(repository = "https://cloud.r-project.org") {
   dependencies <- setdiff(unique(requirements$package), "R")
   unavailable <- dependencies[!vapply(dependencies, requireNamespace, logical(1), quietly = TRUE)]
   if (length(unavailable)) stop("Dependencies could not be loaded: ", paste(unavailable, collapse = ", "))
-  message("Dependencies satisfy both packages and the recorded roxygen2 version.")
+  message("Dependencies satisfy the package and the recorded roxygen2 version.")
 }
 
 if (sys.nframe() == 0L) bootstrap()

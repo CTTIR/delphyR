@@ -52,7 +52,8 @@ favicons and explicitly compact symbols use artwork-only variants.
 
 ## Family colour
 
-delphyR (delphyr and delphyrApp) is in the consensus and ideation family (`consensus`, plum #91617B),
+delphyR (the delphyr package and `delphyrApp`, the artwork of its application
+interface) is in the consensus and ideation family (`consensus`, plum #91617B),
 shared with brainwritR. The approved hexmakR masters are drawn in the former
 evidence colour, so `render.R` recolours them: when an identity's family
 differs from the family hexmakR drew it in, the bundled renderer redraws the

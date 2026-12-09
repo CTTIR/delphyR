@@ -1,3 +1,3 @@
 name,repo,family,symbol,kind,source
 delphyr,delphyR,consensus,delphyr,R package,https://github.com/CTTIR/delphyR/blob/main/packages/delphyr/DESCRIPTION
-delphyrApp,delphyR,consensus,delphyrApp,R package,https://github.com/CTTIR/delphyR/blob/main/packages/delphyrApp/DESCRIPTION
+delphyrApp,delphyR,consensus,delphyrApp,R package,https://github.com/CTTIR/delphyR/blob/delphyrApp-v0.1.0-final/packages/delphyrApp/DESCRIPTION
