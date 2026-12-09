@@ -51,5 +51,5 @@ runbooks under `docs/runbooks/` use these commands.
 
 ## Validation
 
-`test-operations.R` (PostgreSQL, 108 assertions) and `test-deadline.R` of the
-application.
+`test-operations.R` (PostgreSQL, 108 assertions) and `test-app-deadline.R` of
+the application.

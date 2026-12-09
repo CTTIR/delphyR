@@ -48,4 +48,4 @@ window and stay immediately eligible.
 
 `test-delivery.R` (PostgreSQL, 94 assertions) and the existing
 `test-communications.R` (38 assertions).
-`inst/qa/browser-communications-postgres.R` passed in Chromium on 2026-10-02.
+`inst/app/qa/browser-communications-postgres.R` passed in Chromium on 2026-10-02.

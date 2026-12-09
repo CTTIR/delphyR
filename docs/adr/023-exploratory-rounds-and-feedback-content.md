@@ -59,5 +59,5 @@ interface now stay open when a section is rendered again after a change.
 `not_rated` outcome, single import without pseudonyms, refusal of injected,
 unreleased and foreign text, item links, export with released text only,
 correction with unchanged history, a second correction and the database guard.
-`inst/qa/browser-exploratory-postgres.R` passed in Chromium on 2026-10-02 with
+`inst/app/qa/browser-exploratory-postgres.R` passed in Chromium on 2026-10-02 with
 an editor, an independent reviewer and a panel member.

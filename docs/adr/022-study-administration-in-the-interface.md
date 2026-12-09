@@ -43,6 +43,6 @@ empty outputs rather than errors.
 
 Module tests cover each form's required rationale and confirmation, the bound
 upload, hidden sections without the right and the change signal.
-`inst/qa/browser-study-journey-postgres.R` conducted a complete two-round study
+`inst/app/qa/browser-study-journey-postgres.R` conducted a complete two-round study
 in Chromium on 2026-10-02 with five separate identities on one host under the
 restricted runtime role.

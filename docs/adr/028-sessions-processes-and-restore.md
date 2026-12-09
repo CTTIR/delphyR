@@ -67,6 +67,6 @@ Three acceptance gates could not be closed with what existed.
 ## Validation
 
 `deploy/auth/verify-browser.py` with one, two and three processes and with
-`--lifetime` ([authentication](../authentication.md)); `test-session-identity.R`
-and `test-security.R` of the application; `test-delivery.R` (hold after a
+`--lifetime` ([authentication](../authentication.md)); `test-app-session-identity.R`
+and `test-app-security.R` of the application; `test-delivery.R` (hold after a
 restore); `scripts/restore-check.sh` with `scripts/restore-verify.R`.

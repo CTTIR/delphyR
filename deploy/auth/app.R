@@ -8,7 +8,7 @@ config <- delphyr::new_authentication_config(
   max_session_seconds=as.integer(Sys.getenv('DELPHYR_AUTH_MAX_SESSION','900')))
 # Signing out leaves the page, which ends the application session, and asks the
 # gateway to end its own session and that of the identity provider.
-delphyrApp::run_app(
+delphyr::run_app(
   sign_out_url='/oauth2/sign_out',
   repo_factory=function() delphyr::connect_repository(
     host='delphyr-auth-db',port=5432,dbname='delphyr',user='delphyr_runtime',

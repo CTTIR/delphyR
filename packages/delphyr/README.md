@@ -8,12 +8,14 @@
 **Reproducible Delphi analysis, independent of the application.**
 
 `delphyr` validates protocols and response scales, analyses frozen round data,
-and provides the transactional services used by `delphyrApp`. Offline analysis
-runs without Shiny or a database. Study services use PostgreSQL.
+provides transactional study services and an optional English, French and
+German Shiny interface for them. Offline analysis runs without Shiny or a
+database. Study services use PostgreSQL.
 
-Version 0.1.0 is prepared for a first CRAN submission. It is development
-software for synthetic studies, not a production qualification or a validation
-of a study's scientific choices.
+Version 0.2.0 is prepared for a first CRAN submission. It includes the study
+interface that was the separate package `delphyrApp` until version 0.1.0. It is
+development software for synthetic studies, not a production qualification or
+a validation of a study's scientific choices.
 
 ## Install and start
 
@@ -50,6 +52,39 @@ and recomputes its analysis without the application or Quarto;
 research export and for the comparisons between rounds. Exports do not include
 qualitative originals or account mappings; they are not automatically suitable
 for public release.
+
+## Study interface
+
+![Synthetic panel workspace](man/figures/panel-desktop.png)
+
+`run_app()` builds the Shiny application for panel responses, round
+management, editorial review and coordination. It needs the suggested packages
+shiny, bslib, htmltools and zip; install them together with `delphyr`:
+
+```r
+install.packages(c("shiny", "bslib", "htmltools", "zip"))
+```
+
+The [repository guide](https://github.com/CTTIR/delphyR/blob/main/README.md#run-the-local-application) provisions the
+synthetic PostgreSQL fixture and starts a separate worker. With a repository
+and actor already resolved by trusted server code:
+
+```r
+app <- delphyr::run_app(repo, actor, language = "en")
+shiny::runApp(app, host = "127.0.0.1", port = 3838)
+```
+
+A fixed actor is shared by every session of that demo instance. A trusted host
+can instead use `actor_factory(session, repo)` and `repo_factory()` for separate
+session identities and connections. Browser fields and URL parameters never
+establish identity or authority. Responses are saved shortly after each change,
+shown as saved only once committed, and submitted deliberately for a durable
+receipt. The interface offers English, German and French, with English as the
+default; it does not translate scientific text.
+
+The [workflow vignette](https://github.com/CTTIR/delphyR/blob/main/packages/delphyr/vignettes/synthetic-workflow.Rmd) describes the
+panel, management, editorial and coordination workflows; the
+[browser evidence](https://github.com/CTTIR/delphyR/blob/main/packages/delphyr/inst/app/qa/README.md) records the local checks.
 
 ## Study services
 

@@ -6,6 +6,7 @@ Status: accepted; language decision revised 2026-09-25.
 
 The user selected the repository name `CTTIR/delphyR` and requested consistency
 with the CTTIR suite. Technical package names remain `delphyr` and `delphyrApp`.
+Since 2026-12-09 the interface is part of `delphyr` (ADR-030).
 This naming decision supersedes the earlier spelling in ADR-016.
 
 The current explicit user decision is **English public documentation and an
