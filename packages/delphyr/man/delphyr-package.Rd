@@ -57,16 +57,17 @@ requires the documented security and operational acceptance gates.
 Useful links:
 \itemize{
   \item \url{https://github.com/CTTIR/delphyR}
+  \item \url{https://cttir.github.io/delphyR/}
   \item Report bugs at \url{https://github.com/CTTIR/delphyR/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: R. Heller \email{raban.heller@uni-ulm.de} [copyright holder]
+\strong{Maintainer}: R. Heller \email{raban.heller@uni-ulm.de} (affiliation: Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin) [copyright holder]
 
 Authors:
 \itemize{
-  \item R. Heller \email{raban.heller@uni-ulm.de} [copyright holder]
+  \item R. Heller \email{raban.heller@uni-ulm.de} (affiliation: Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin) [copyright holder]
 }
 
 }
