@@ -6,7 +6,7 @@ version: 0.2.0
 authors:
   - family-names: Heller
     given-names: R.
-    affiliation: "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin"
+    affiliation: "Ulm University"
 repository-code: https://github.com/CTTIR/delphyR
 license: MIT
 abstract: >-

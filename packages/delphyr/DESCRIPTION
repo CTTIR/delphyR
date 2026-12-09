@@ -2,7 +2,7 @@ Package: delphyr
 Title: Reproducible Round-Based Delphi Studies
 Version: 0.2.0
 Authors@R: person("R.", "Heller", role = c("aut", "cre", "cph"), email = "raban.heller@uni-ulm.de",
-      comment = c(affiliation = "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin"))
+      comment = c(affiliation = "Ulm University"))
 Description: Supports round-based Delphi studies with validated study
     protocols, deterministic consensus classification, longitudinal analysis
     across rounds and transactional services backed by 'PostgreSQL'. Frozen
