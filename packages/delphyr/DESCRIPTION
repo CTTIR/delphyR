@@ -1,7 +1,8 @@
 Package: delphyr
 Title: Reproducible Round-Based Delphi Studies
 Version: 0.2.0
-Authors@R: person("R.", "Heller", role = c("aut", "cre", "cph"), email = "raban.heller@uni-ulm.de")
+Authors@R: person("R.", "Heller", role = c("aut", "cre", "cph"), email = "raban.heller@uni-ulm.de",
+      comment = c(affiliation = "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin"))
 Description: Supports round-based Delphi studies with validated study
     protocols, deterministic consensus classification, longitudinal analysis
     across rounds and transactional services backed by 'PostgreSQL'. Frozen
@@ -22,7 +23,7 @@ Suggests: RPostgres, callr, withr, pkgload, testthat (>= 3.1.7), knitr,
     rmarkdown, shiny, bslib, htmltools, zip
 Config/testthat/edition: 3
 VignetteBuilder: knitr
-URL: https://github.com/CTTIR/delphyR
+URL: https://github.com/CTTIR/delphyR, https://cttir.github.io/delphyR/
 BugReports: https://github.com/CTTIR/delphyR/issues
 Config/Needs/website: CTTIR/themakR, pkgdown
 Config/roxygen2/version: 8.1.1
