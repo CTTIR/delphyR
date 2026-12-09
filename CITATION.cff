@@ -7,6 +7,14 @@ authors:
   - family-names: Heller
     given-names: R.
     affiliation: "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin"
+  - family-names: Hube
+    given-names: Philipp
+  - family-names: Fischer
+    given-names: Dirk
+  - family-names: Franke
+    given-names: Axel
+  - family-names: Achatz
+    given-names: Gerhard
 repository-code: https://github.com/CTTIR/delphyR
 license: MIT
 abstract: >-
