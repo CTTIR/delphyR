@@ -323,6 +323,14 @@ security_fixture <- function(r, text = function(kind) c(item = "Synthetic item",
   }
   list(manager = manager, panel = panel, study_id = study, ids = ids, defaults = defaults, protocol = p, items = items, round = second, first = first, edit = edit, code = code)
 }
+# run_app() builds the 'shiny' interface for a repository and actor that the
+# host has already resolved. It is the only export besides the services that
+# takes a repository and an actor first, but it is no service: it reads and
+# writes nothing itself, and every service its sessions reach is an export
+# that the probes below call directly. "the interface builder binds no
+# statement" checks that building it for a foreign actor touches no data.
+probe_exempt <- "run_app"
+
 # Calls every exported service once per chosen argument, with that argument
 # replaced and all others valid, and records what was bound to a statement.
 security_probe <- function(r, f, arguments_of, replace, hit, actors = list(manager = f$manager, panel = f$panel[[1]])) {
@@ -346,7 +354,7 @@ security_probe <- function(r, f, arguments_of, replace, hit, actors = list(manag
     service <- get(name, namespace)
     if (!is.function(service)) next
     formal <- names(formals(service))
-    if (length(formal) < 3L || !identical(formal[1:2], c("repo", "actor"))) next
+    if (length(formal) < 3L || !identical(formal[1:2], c("repo", "actor")) || name %in% probe_exempt) next
     for (target in arguments_of(formal[-(1:2)], f$defaults())) {
       for (role in names(actors)) {
         values <- f$defaults()
@@ -575,6 +583,51 @@ test_that("known identifiers of another study or person give no access", {
   expect_length(own, 2L)
   expect_false(f$ids$enrollment_id %in% own)
   expect_identical(get_capabilities(r, f$panel[[2]], f$study_id), "panel")
+})
+
+test_that("the probes leave out only the interface builder", {
+  namespace <- asNamespace("delphyr")
+  leading <- Filter(function(name) {
+    service <- get(name, namespace)
+    is.function(service) && length(formals(service)) >= 3L && identical(names(formals(service))[1:2], c("repo", "actor"))
+  }, sort(getNamespaceExports(namespace)))
+  expect_identical(intersect(leading, probe_exempt), "run_app")
+  # Every probed export is a service: its repository and actor are required.
+  # The interface builder alone takes them as optional, beside factories.
+  required <- function(name) {
+    arguments <- formals(get(name, namespace))
+    identical(arguments$repo, quote(expr = )) && identical(arguments$actor, quote(expr = ))
+  }
+  expect_true(all(vapply(setdiff(leading, probe_exempt), required, logical(1))))
+  expect_false(required("run_app"))
+})
+
+test_that("the interface builder binds no statement for a foreign actor", {
+  skip_if_app_packages_missing()
+  r <- security_repo()
+  withr::local_options(list(delphyr.log_level = "off"))
+  f <- security_fixture(r)
+  other <- demo_study(r, n = 2L, item_count = 1L)
+  statements <- 0L
+  original_query <- query
+  original_execute <- execute
+  local_mocked_bindings(
+    query = function(repo, sql, ...) {
+      statements <<- statements + 1L
+      original_query(repo, sql, ...)
+    },
+    execute = function(repo, sql, ...) {
+      statements <<- statements + 1L
+      original_execute(repo, sql, ...)
+    }
+  )
+  # Building the application for a manager or member of another study, or
+  # for another member of the same study, reads and writes nothing; data are
+  # reached only in a session, through the services probed above.
+  for (actor in list(other$manager, other$panel[[1]], f$panel[[2]])) {
+    expect_s3_class(run_app(r, actor), "shiny.appobj")
+  }
+  expect_identical(statements, 0L)
 })
 
 test_that("an object of another study reads exactly like one that does not exist", {

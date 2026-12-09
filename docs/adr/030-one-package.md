@@ -40,6 +40,11 @@ The owner decided to integrate `delphyrApp` into `delphyr` and to retire
   `delphyrApp::run_app()` with `delphyr::run_app()`.
 - Installing `delphyr` with its suggested packages is enough to serve the
   interface; the gateway image installs only `delphyr`.
+- The security probes of `test-security.R` call every exported service that
+  takes a repository and an actor. `run_app()` takes them too but is no
+  service: it is exempt from the probes by name, a test keeps it the only
+  exemption, and a PostgreSQL test checks that building it for an actor of
+  another study binds no statement.
 - Earlier ADRs, validation records and the browser evidence keep the package
   names and paths of their date.
 - The branding identity `delphyrApp` remains the name of the application
